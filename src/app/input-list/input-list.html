@@ -1,0 +1,10 @@
+<div id="main-container">
+  <header>
+    <h2>{{id}}</h2>
+    <h2 id="length">{{listLength}}</h2>
+  </header>
+  <textarea
+    [(ngModel)]="enteredText"
+    (ngModelChange)="onTextChange($event)"
+  ></textarea>
+</div>

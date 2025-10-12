@@ -1,0 +1,11 @@
+<div id="main-container">
+  <header>
+    <h2>{{id}}</h2>
+    <h2 id="length">{{setSize}}</h2>
+  </header>
+  <textarea
+    [(ngModel)]="formatOutput"
+    readonly
+    onclick="this.select()"
+  ></textarea>
+</div>
