@@ -1,8 +1,31 @@
-<div id="main-container">
+<div class="main-container">
   <header>
-    <h2>{{id}}</h2>
-    <h2 id="length">{{listLength}}</h2>
+    @if (isEditing()) {
+    <input
+      #nameInput
+      class="name-input"
+      [(ngModel)]="editText"
+      (blur)="saveName()"
+      (keydown.enter)="saveName()"
+      (keydown.escape)="cancelEdit()"
+    />
+    } @else {
+    <h2 class="editable-title" (click)="startEdit()" title="Click to rename">
+      {{displayName}}
+    </h2>
+    }
+    <span class="count-badge">{{listLength}}</span>
   </header>
+  <div class="delimiter-row">
+    <span class="delimiter-label">Split by</span>
+    <div class="delim-btns">
+      <button type="button" class="delim-btn" [class.active]="delimiters().has('newline')" (click)="toggleDelimiter('newline')">Newline</button>
+      <button type="button" class="delim-btn" [class.active]="delimiters().has('comma')"     [disabled]="!hasDelimiter('comma')"     (click)="toggleDelimiter('comma')">Comma</button>
+      <button type="button" class="delim-btn" [class.active]="delimiters().has('tab')"       [disabled]="!hasDelimiter('tab')"       (click)="toggleDelimiter('tab')">Tab</button>
+      <button type="button" class="delim-btn" [class.active]="delimiters().has('semicolon')" [disabled]="!hasDelimiter('semicolon')" (click)="toggleDelimiter('semicolon')">Semicolon</button>
+      <button type="button" class="delim-btn" [class.active]="delimiters().has('space')"     [disabled]="!hasDelimiter('space')"     (click)="toggleDelimiter('space')">Space</button>
+    </div>
+  </div>
   <textarea
     [(ngModel)]="enteredText"
     (ngModelChange)="onTextChange($event)"

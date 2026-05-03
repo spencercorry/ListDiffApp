@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -8,11 +8,42 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './output-list.css',
 })
 export class OutputList {
-  @Input({ required: true }) id: string = '';
-  @Input({ required: true }) content: Set<string> = new Set<string>();
-  @Input({ required: true }) setSize: number = 0;
+  id = input.required<string>();
+  content = input.required<Set<string>>();
+  tooltip = input<string>('');
+
+  copied = signal(false);
 
   get formatOutput() {
-    return Array.from(this.content).join('\n');
+    return Array.from(this.content()).join('\n');
+  }
+
+  copyToClipboard() {
+    const text = this.formatOutput;
+    const feedback = () => {
+      this.copied.set(true);
+      setTimeout(() => this.copied.set(false), 1500);
+    };
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(feedback).catch(() => this.execCopy(text, feedback));
+    } else {
+      this.execCopy(text, feedback);
+    }
+  }
+
+  private execCopy(text: string, onSuccess: () => void) {
+    const el = document.createElement('textarea');
+    el.value = text;
+    el.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(el);
+    el.focus();
+    el.select();
+    try {
+      document.execCommand('copy');
+      onSuccess();
+    } finally {
+      document.body.removeChild(el);
+    }
   }
 }

@@ -1,36 +1,178 @@
-textarea{
-    resize: none;
-    border: 5px solid black;
-    height:20vh;
-    padding: 10px;
-    font-size: 20px;
-    justify-content: center;
-    width: 25vw;
-    min-width: 350px;
-    border-radius: 20px;
-    background-color: rgba(255,255,255,0.5);
+:host {
+  display: flex;
+  flex-direction: column;
 }
 
-header{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color:white;
-    font-size: large;
+.main-container {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.75rem 0.75rem;
 }
 
-#length{
-    padding-left: 15px;
-    padding-right: 15px;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    margin-right: 20px;
-    border-radius: 10px;
-    box-shadow: inset 1px 1px 10px rgba(0, 0, 0, 0.25);
+header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  margin-bottom: 0.5rem;
+  min-height: 2.2rem;
 }
 
-#main-container{
-    padding: 40px;
-    padding-top: 20px;
+.editable-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 2px 10px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
 
+.editable-title:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.name-input {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--clr-primary-a0);
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  width: 200px;
+  max-width: 60%;
+  padding: 0 4px 2px;
+}
+
+.count-badge {
+  background: var(--clr-badge-bg);
+  color: var(--clr-badge-text);
+  border: 1px solid var(--clr-badge-border);
+  border-radius: 20px;
+  padding: 4px 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  min-width: 40px;
+  text-align: center;
+}
+
+.delimiter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.delimiter-label {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+}
+
+.delim-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.delim-btn {
+  flex: none;
+  height: auto;
+  max-width: none;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.6;
+  border-radius: 4px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.delim-btn:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.delim-btn.active {
+  background: rgba(255, 212, 0, 0.12);
+  border-color: rgba(255, 212, 0, 0.45);
+  color: var(--clr-primary-a0);
+}
+
+.delim-btn:disabled {
+  color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.05);
+  cursor: not-allowed;
+}
+
+textarea {
+  resize: none;
+  width: 100%;
+  height: 160px;
+  min-height: 100px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+textarea:focus {
+  border-color: rgba(255, 212, 0, 0.5);
+}
+
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+textarea::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+textarea {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+@media (min-width: 860px) {
+  .main-container {
+    flex: 1;
+  }
+
+  textarea {
+    flex: 1;
+    width: 26vw;
+    height: auto;
+  }
 }
