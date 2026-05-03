@@ -1,41 +1,140 @@
 <main>
   <div class="header-div">
-    <img src="logo.png" alt="Logo" />
+    <div class="header-spacer"></div>
+    <img src="logo.svg" alt="Logo" />
+    <div class="header-actions">
+      <button class="help-btn" (click)="showHelp()">?</button>
+    </div>
   </div>
+
   <div class="input-div">
     <app-input-list
       id="List A"
       (list)="onLeftListChange($event)"
+      (nameChange)="leftName.set($event)"
       [clearTrigger]="clearCount()"
+      [resetTrigger]="resetCount()"
     />
-
     <app-input-list
       id="List B"
       (list)="onRightListChange($event)"
+      (nameChange)="rightName.set($event)"
       [clearTrigger]="clearCount()"
+      [resetTrigger]="resetCount()"
     />
   </div>
+
   <div class="button-div">
-    <button (click)="onButtonPress()">Compare</button>
-    <button (click)="onClearPress()">Clear</button>
+    <button (click)="onButtonPress()">
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/></svg>
+      Compare
+    </button>
+    <button (click)="onClearPress()">
+      <svg width="14" height="16" viewBox="0 0 14 16" fill="none" aria-hidden="true"><path d="M1 4h12M5 4V2h4v2M2.5 4l1 11h7l1-11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Clear
+    </button>
+    <button (click)="onResetPress()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8A6 6 0 1 1 11 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 2l2 1-2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Reset
+    </button>
   </div>
+
   <div class="output-div">
     <app-output-list
-      id="A NOT B"
+      [id]="leftName() + ' ∖ ' + rightName()"
+      [tooltip]="'Items in ' + leftName() + ' that are not in ' + rightName()"
       [content]="leftDiff"
-      [setSize]="leftDiff.size"
     />
-
     <app-output-list
-      id="A AND B"
+      [id]="leftName() + ' ∩ ' + rightName()"
+      [tooltip]="'Items in both ' + leftName() + ' and ' + rightName()"
       [content]="intersect"
-      [setSize]="intersect.size"
     />
-
     <app-output-list
-      id="B NOT A"
+      [id]="rightName() + ' ∖ ' + leftName()"
+      [tooltip]="'Items in ' + rightName() + ' that are not in ' + leftName()"
       [content]="rightDiff"
-      [setSize]="rightDiff.size"
+    />
+    <app-output-list
+      [id]="leftName() + ' ∪ ' + rightName()"
+      [tooltip]="'All distinct items from both ' + leftName() + ' and ' + rightName()"
+      [content]="union"
     />
   </div>
 </main>
+
+@if (helpVisible()) {
+<div class="modal-backdrop" (click)="hideHelp()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <button class="modal-close" (click)="hideHelp()">&#x2715;</button>
+    <h2 class="modal-title">How to Use VennGogh</h2>
+    <div class="modal-body">
+      <div class="modal-grid">
+        <div class="modal-col">
+          <section>
+            <h3>Getting started</h3>
+            <ol>
+              <li>
+                Enter your items into <strong>List A</strong> and
+                <strong>List B</strong>.
+              </li>
+              <li>
+                Choose how your items are separated using the
+                <strong>Split by</strong> selector below each input.
+              </li>
+              <li>Click <strong>Compare</strong> to see the results.</li>
+              <li>
+                Use <strong>Clear</strong> to wipe the text while keeping your
+                list names and delimiter settings, or <strong>Reset</strong> to
+                restore everything to its defaults.
+              </li>
+            </ol>
+          </section>
+          <section>
+            <h3>Output labels</h3>
+            <ul>
+              <li><strong>A ∖ B</strong> — In A but not B</li>
+              <li><strong>A ∩ B</strong> — In both lists</li>
+              <li><strong>B ∖ A</strong> — In B but not A</li>
+              <li><strong>A ∪ B</strong> — All distinct items combined</li>
+            </ul>
+            <p class="modal-tip">
+              Tip: hover over any output label for a quick reminder of what it
+              shows.
+            </p>
+          </section>
+        </div>
+        <div class="modal-col">
+          <section>
+            <h3>Delimiter options</h3>
+            <p>
+              Use <strong>Split by</strong> to paste data without reformatting
+              it first.
+            </p>
+            <ul>
+              <li><strong>Newline</strong> — one item per line (default)</li>
+              <li><strong>Comma</strong> — CSV data</li>
+              <li><strong>Tab</strong> — spreadsheet column</li>
+              <li><strong>Semicolon</strong> — European CSV exports</li>
+              <li><strong>Space</strong> — space-separated tokens</li>
+            </ul>
+          </section>
+          <section>
+            <h3>Renaming &amp; copying</h3>
+            <p>
+              Click the <strong>List A</strong> or
+              <strong>List B</strong> heading to rename it — output labels
+              update automatically.
+            </p>
+            <p>
+              Click <strong>Copy</strong> on any output panel to copy its
+              contents, or click inside the box to select all text and press
+              <strong>Ctrl+C</strong> (or <strong>⌘C</strong>).
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}

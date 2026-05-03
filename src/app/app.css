@@ -1,71 +1,295 @@
 main {
-    width: 100%;
-    margin: auto;
-    display: grid;
-    gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 0.75rem 1.5rem;
+  gap: 0.6rem;
+}
+
+.header-div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+}
+
+.header-spacer {
+  flex: 1;
+}
+
+.header-actions {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
 }
 
 img {
-    width: 500px;
+  max-height: 60px;
+  width: auto;
 }
 
-
-.header-div{
-    display: flex;
-    flex-flow: row;
-    align-items: center;
-    margin:auto;
-    width: 95%;
-    padding:5px;
-    padding-left:40px;
-    padding-right:40px;
-    min-width: 20%;
-    color: white;
-    border-radius: 15px;
+.help-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: none;
+  flex: unset;
+  max-width: unset;
+  line-height: 1;
 }
 
-.input-div{
-    display:flex;
-    gap: 5rem;
-    flex-flow: row wrap;
-    justify-content:center;
-    border-radius: 20px;
-    margin:auto;
-    background-color: var(--clr-surface-a10);
-    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
+.help-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.15);
 }
 
-.output-div{
-    display:flex;
-    flex-flow: row wrap;
+.input-div {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.75rem;
+  background: var(--clr-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--clr-glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px var(--clr-glass-shadow);
+}
+
+.button-div {
+  display: flex;
+  flex-flow: row;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+button {
+  flex: 1;
+  max-width: 180px;
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--clr-primary-a0);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.1s;
+  box-shadow: 0 4px 15px rgba(255, 212, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+button:hover {
+  box-shadow: 0 0 20px rgba(255, 212, 0, 0.55);
+}
+
+button:active {
+  transform: scale(0.97);
+  box-shadow: none;
+}
+
+.output-div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--clr-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--clr-glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px var(--clr-glass-shadow);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1rem;
+}
+
+.modal {
+  position: relative;
+  background: rgba(18, 8, 40, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90svh;
+  overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #ffffff;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  flex: unset;
+  max-width: unset;
+  box-shadow: none;
+  transition: background 0.2s;
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+.modal-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  padding-right: 2rem;
+}
+
+.modal-body p {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.modal-body ol,
+.modal-body ul {
+  padding-left: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.modal-body li {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.modal-body h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--clr-primary-a0);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.modal-tip {
+  color: rgba(255, 212, 0, 0.7) !important;
+  font-size: 0.85rem !important;
+  margin-bottom: 0 !important;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.modal-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-col:first-child {
+  padding-right: 1.25rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-col:last-child {
+  padding-left: 1.25rem;
+}
+
+.modal-col section {
+  padding: 0.75rem 0;
+}
+
+.modal-col section + section {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 560px) {
+  .modal {
+    padding: 1.25rem 1rem;
+    border-radius: 16px;
+  }
+
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-col:first-child {
+    padding-right: 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .modal-col:last-child {
+    padding-left: 0;
+  }
+}
+
+/* Desktop */
+@media (min-width: 860px) {
+  main {
+    height: 100vh;
+    min-height: unset;
+    overflow: hidden;
+    padding: 0.75rem 5rem;
+  }
+
+  img {
+    max-height: 72px;
+  }
+
+  .input-div {
+    flex: 1;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: stretch;
     gap: 2rem;
-    justify-content:center;
-    border-radius: 20px;
-    background-color: var(--clr-surface-a10);
-    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
-     margin:auto;
+    padding: 0.75rem;
+    margin: 0 12%;
+  }
+
+  button {
+    flex: unset;
+    width: 140px;
+    height: 44px;
+  }
+
+  .help-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .output-div {
+    flex: 1;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    padding: 0.75rem;
+  }
 }
-
-.button-div{
-    display: flex;
-    flex-flow: row;
-    align-items: center;
-    margin:auto;
-    gap: 3rem;
-}
-
-
-button{
-    height: 50px;
-    width: 150px;
-    margin: 20px;
-    border-radius: 20px;
-    background-color: var(--clr-primary-a0);
-    box-shadow: 5px 5px 5px black;
-    font-size: large;
-}
-
-button:active{
-    box-shadow: 0px 0px 0px black;
-}
-
